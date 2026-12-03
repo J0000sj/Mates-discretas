@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelStore | Tienda de videojuegos</title>
+<style>
+:root {
+  --bg:#101522; --panel:rgba(25,34,53,0.82); --panel2:rgba(32,44,66,0.88);
+  --text:#f4f6fb; --muted:#c4cedf; --accent:#7c5cff; --accent2:#27d7a1;
+  --line:#34415a; --danger:#ff6b75; --blue:#3b82f6;
+  --fondo-img:url("watermarked_img_3881070257735339725.jpg");
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+  background-color:var(--bg);
+  background-image:var(--fondo-img);
+  background-size:cover;
+  background-position:center;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+  min-height:100vh;
+}
+header{background:rgba(21,29,45,0.88);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(4px)}
+.nav{max-width:1100px;margin:auto;padding:16px 20px;display:flex;align-items:center;gap:20px}
+.logo{font-weight:800;font-size:22px;white-space:nowrap}
+.logo span{color:var(--accent2)}
+.search{flex:1;min-width:100px}
+.search input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(14,21,34,0.88);color:white}
+.cart{background:var(--accent);border:0;color:white;border-radius:10px;padding:11px 15px;font-weight:bold;cursor:pointer}
+main{max-width:1100px;margin:28px auto;padding:0 20px}
+.hero{padding:30px;border-radius:18px;background:linear-gradient(120deg,rgba(48,36,95,0.86),rgba(23,45,72,0.86) 65%,rgba(18,96,79,0.86));display:flex;justify-content:space-between;align-items:center;gap:20px;border:1px solid var(--line)}
+.hero h1{font-size:clamp(27px,4vw,42px);margin:0 0 10px}
+.hero p{color:#e2e6f5;margin:0;line-height:1.5}
+.hero-mark{font-size:70px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:28px 0 15px;background:rgba(16,21,34,0.65);padding:10px 14px;border-radius:12px;border:1px solid var(--line)}
+.section-title h2{margin:0;font-size:22px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.cover{height:135px;display:grid;place-items:center;font-size:55px;background:linear-gradient(135deg,#263a65,#492e70)}
+.cover.green{background:linear-gradient(135deg,#14534e,#233b65)}
+.cover.orange{background:linear-gradient(135deg,#87472b,#4d2b63)}
+.cover.blue{background:linear-gradient(135deg,#174b78,#29275e)}
+.details{padding:15px}
+.details h3{margin:0 0 7px;font-size:17px}
+.details p{color:var(--muted);font-size:13px;margin:0 0 13px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.price{font-weight:bold;font-size:18px}
+.actions{display:flex;gap:6px}
+.select-btn{border:1px solid var(--blue);border-radius:8px;padding:8px 10px;background:rgba(59,130,246,0.22);color:#dbeafe;cursor:pointer;font-size:13px}
+.add{border:0;border-radius:8px;padding:9px 11px;background:var(--accent);color:white;cursor:pointer;font-size:13px}
+.add:hover,.cart:hover,.select-btn:hover{filter:brightness(1.12)}
+.panel{margin-top:22px;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:20px}
+.panel h2{margin:0 0 14px;font-size:20px}
+.decision-box{margin-top:22px;background:var(--panel);border:1px solid var(--accent);border-radius:15px;padding:20px}
+.decision-buttons{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.opt-pay{border:0;border-radius:9px;padding:11px 15px;background:var(--accent2);color:#09251d;font-weight:bold;cursor:pointer}
+.opt-nopay{border:1px solid var(--line);border-radius:9px;padding:11px 15px;background:var(--panel2);color:var(--text);font-weight:bold;cursor:pointer}
+.logic-result{margin-top:14px;padding:16px;border-radius:12px;background:rgba(16,24,39,0.88);border:1px solid var(--line)}
+.cart-line{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.total{display:flex;justify-content:space-between;font-weight:bold;margin:16px 0}
+.checkout{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+select,button.pay{padding:11px;border-radius:9px;border:1px solid var(--line);background:rgba(16,24,39,0.88);color:white}
+button.pay{background:var(--accent2);color:#09251d;font-weight:bold;border:0;cursor:pointer}
+.status{margin-top:14px;padding:12px;border-radius:9px;background:rgba(16,24,39,0.88);color:var(--muted);line-height:1.5}
+.truth{width:100%;border-collapse:collapse;margin-top:12px;background:rgba(16,24,39,0.88)}
+.truth th,.truth td{padding:10px;text-align:center;border:1px solid var(--line)}
+.truth th{background:#293653}
+.ok{color:var(--accent2);font-weight:bold}.no{color:var(--danger);font-weight:bold}
+footer{text-align:center;color:var(--muted);padding:24px 15px;margin-top:24px;font-size:13px;background:rgba(16,21,34,0.82);border-top:1px solid var(--line)}
+@media(max-width:600px){.nav{flex-wrap:wrap}.search{order:3;flex-basis:100%}.hero{padding:22px}.hero-mark{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">🎮 Pixel<span>Store</span></div>
+    <div class="search"><input id="buscar" type="search" placeholder="Buscar videojuegos..." oninput="filtrar()"></div>
+    <button class="cart" onclick="document.getElementById('carrito').scrollIntoView({behavior:'smooth'})">🛒 Carrito (<span id="cantidad">0</span>)</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <h1>Tu próxima aventura empieza aquí</h1>
+      <p>Compra videojuegos digitales de forma sencilla.<br>Agrega tus juegos al carrito y simula tu compra.</p>
+    </div>
+    <div class="hero-mark">🕹️</div>
+  </section>
+
+  <div class="section-title">
+    <h2>Videojuegos destacados</h2>
+    <span style="color:var(--muted);font-size:13px">Catálogo digital</span>
+  </div>
+
+  <section class="products" id="productos">
+    <article class="product" data-name="aventura">
+      <div class="cover">🚀</div><div class="details">
+        <h3>Aventura</h3><p>Exploración · Acción</p>
+        <div class="price-row">
+          <span class="price">$399 MXN</span>
+          <div class="actions">
+            <button class="select-btn" onclick="seleccionarJuego('Aventura',399)">Seleccionar</button>
+            <button class="add" onclick="agregar('Aventura',399)">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="product" data-name="mundo salvaje">
+      <div class="cover green">🌲</div><div class="details">
+        <h3>Mundo Salvaje</h3><p>Supervivencia · Aventura</p>
+        <div class="price-row">
+          <span class="price">$299 MXN</span>
+          <div class="actions">
+            <button class="select-btn" onclick="seleccionarJuego('Mundo Salvaje',299)">Seleccionar</button>
+            <button class="add" onclick="agregar('Mundo Salvaje',299)">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="product" data-name="carreras">
+      <div class="cover orange">🏎️</div><div class="details">
+        <h3>Carreras</h3><p>Conducción · Competencia</p>
+        <div class="price-row">
+          <span class="price">$249 MXN</span>
+          <div class="actions">
+            <button class="select-btn" onclick="seleccionarJuego('Carreras',249)">Seleccionar</button>
+            <button class="add" onclick="agregar('Carreras',249)">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="product" data-name="leyendas del reino">
+      <div class="cover blue">🛡️</div><div class="details">
+        <h3>Leyendas del Reino</h3><p>Rol · Fantasía</p>
+        <div class="price-row">
+          <span class="price">$349 MXN</span>
+          <div class="actions">
+            <button class="select-btn" onclick="seleccionarJuego('Leyendas del Reino',349)">Seleccionar</button>
+            <button class="add" onclick="agregar('Leyendas del Reino',349)">Agregar</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <!-- Sección interactiva que aparece al seleccionar un videojuego -->
+  <section class="decision-box" id="seccion-decision" style="display:none;">
+    <h2>Videojuego seleccionado: <span id="juego-seleccionado-nombre" style="color:var(--accent2)"></span> (<span id="juego-seleccionado-precio"></span>)</h2>
+    <p style="color:var(--muted);line-height:1.5;margin:6px 0 0;">
+      Expresión lógica principal: <strong>P ↔ Q</strong> (La compra será confirmada si y solo si el cliente realiza correctamente el pago).<br>
+      <strong>P:</strong> El cliente realiza el pago. &nbsp;|&nbsp; <strong>Q:</strong> La compra es confirmada.
+    </p>
+    <div class="decision-buttons">
+      <button class="opt-pay" onclick="mostrarOpcionLogica('pagar')">Opción 1: Decidir pagar el videojuego</button>
+      <button class="opt-nopay" onclick="mostrarOpcionLogica('nopagar')">Opción 2: Decidir no pagar el videojuego</button>
+    </div>
+    <div id="detalle-tabla-logica"></div>
+  </section>
+
+  <section class="panel" id="carrito">
+    <h2>🛒 Resumen de compra</h2>
+    <div id="lista"><p style="color:var(--muted)">Tu carrito está vacío. Agrega un videojuego para comenzar.</p></div>
+    <div class="total"><span>Total</span><span id="total">$0 MXN</span></div>
+    <div class="checkout">
+      <label for="pago">Estado del pago:</label>
+      <select id="pago">
+        <option value="aprobado">Pago aprobado</option>
+        <option value="error">Error en el pago</option>
+      </select>
+      <button class="pay" onclick="procesarCompra()">Procesar compra</button>
+    </div>
+    <div class="status" id="estado">Agrega productos y selecciona el estado del pago para probar el proceso.</div>
+  </section>
+
+  <section class="panel">
+    <h2>Comprobación lógica del proceso</h2>
+    <p style="color:var(--muted);line-height:1.5">P: el pago es aprobado. Q: la compra se confirma. La compra se confirma si y solo si el pago es aprobado (P ↔ Q).</p>
+    <table class="truth">
+      <thead><tr><th>P (Pago)</th><th>Q (Compra confirmada)</th><th>P ↔ Q</th></tr></thead>
+      <tbody>
+        <tr><td>V</td><td>V</td><td class="ok">V</td></tr>
+        <tr><td>V</td><td>F</td><td class="no">F</td></tr>
+        <tr><td>F</td><td>V</td><td class="no">F</td></tr>
+        <tr><td>F</td><td>F</td><td class="ok">V</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>PixelStore · Proyecto escolar de sistema de compra en línea · Demostración, no procesa pagos reales.</footer>
+
+<script>
+const carrito = [];
+let juegoActual = null;
+
+function seleccionarJuego(nombre, precio) {
+  juegoActual = { nombre, precio };
+  document.getElementById("juego-seleccionado-nombre").textContent = nombre;
+  document.getElementById("juego-seleccionado-precio").textContent = "$" + precio + " MXN";
+  document.getElementById("detalle-tabla-logica").innerHTML =
+    '<div class="logic-result"><p style="margin:0;color:var(--muted);">Elige <strong>Opción 1: Decidir pagar el videojuego</strong> u <strong>Opción 2: Decidir no pagar el videojuego</strong> para ver su tabla de verdad correspondiente.</p></div>';
+  const seccion = document.getElementById("seccion-decision");
+  seccion.style.display = "block";
+  seccion.scrollIntoView({ behavior: "smooth" });
+}
+
+function mostrarOpcionLogica(decision) {
+  if (!juegoActual) return;
+  const contenedor = document.getElementById("detalle-tabla-logica");
+
+  if (decision === "pagar") {
+    contenedor.innerHTML = `
+      <div class="logic-result">
+        <h3 style="margin:0 0 8px;">Opción 1: Decidir pagar el videojuego — ${juegoActual.nombre}</h3>
+        <table class="truth">
+          <thead>
+            <tr>
+              <th>P (El cliente realiza el pago)</th>
+              <th>Q (La compra es confirmada)</th>
+              <th>P ↔ Q</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="ok">V</td>
+              <td class="ok">V</td>
+              <td class="ok">V</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:12px 0 10px;line-height:1.5;">
+          <strong>Conclusión:</strong> Si el cliente realiza el pago, la compra se confirma.
+        </p>
+        <button class="add" onclick="agregar('${juegoActual.nombre}', ${juegoActual.precio})">Agregar ${juegoActual.nombre} al carrito</button>
+      </div>
+    `;
+  } else {
+    contenedor.innerHTML = `
+      <div class="logic-result">
+        <h3 style="margin:0 0 8px;">Opción 2: Decidir no pagar el videojuego — ${juegoActual.nombre}</h3>
+        <table class="truth">
+          <thead>
+            <tr>
+              <th>P (El cliente realiza el pago)</th>
+              <th>Q (La compra es confirmada)</th>
+              <th>P ↔ Q</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>F</td>
+              <td>F</td>
+              <td class="ok">V</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin:12px 0 0;line-height:1.5;">
+          <strong>Conclusión:</strong> Si el cliente no realiza el pago, la compra permanece sin confirmar.
+        </p>
+      </div>
+    `;
+  }
+}
+
+function agregar(nombre, precio) {
+  carrito.push({nombre, precio});
+  actualizarCarrito();
+  document.getElementById("estado").textContent = nombre + " se agregó al carrito.";
+}
+
+function actualizarCarrito() {
+  const lista = document.getElementById("lista");
+  document.getElementById("cantidad").textContent = carrito.length;
+  const total = carrito.reduce((s, p) => s + p.precio, 0);
+  document.getElementById("total").textContent = "$" + total + " MXN";
+  if (!carrito.length) {
+    lista.innerHTML = '<p style="color:var(--muted)">Tu carrito está vacío. Agrega un videojuego para comenzar.</p>';
+    return;
+  }
+  lista.innerHTML = carrito.map(p => `<div class="cart-line"><span>${p.nombre}</span><span>$${p.precio} MXN</span></div>`).join("");
+}
+
+function procesarCompra() {
+  const estado = document.getElementById("estado");
+  if (!carrito.length) {
+    estado.innerHTML = '<span class="no">No se puede procesar:</span> agrega al menos un videojuego.';
+    return;
+  }
+  if (document.getElementById("pago").value === "aprobado") {
+    estado.innerHTML = '<span class="ok">Pago aprobado. ¡Compra confirmada!</span><br>La transacción se registró y el videojuego está listo para descargarse (simulación).';
+  } else {
+    estado.innerHTML = '<span class="no">Error en el pago.</span><br>La compra no se confirmó. Verifica el método de pago e inténtalo de nuevo.';
+  }
+}
+
+function filtrar() {
+  const texto = document.getElementById("buscar").value.toLowerCase();
+  document.querySelectorAll(".product").forEach(p => {
+    p.style.display = p.dataset.name.includes(texto) ? "" : "none";
+  });
+}
+</script>
+</body>
+</html>
